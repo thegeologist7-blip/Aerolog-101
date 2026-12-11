@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aerolog-v2.3';
+const CACHE_NAME = 'aerolog-v2.4';
 const CACHE_PREFIX = 'aerolog-';
 
 const STATIC_ASSETS = [
