@@ -3,6 +3,7 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
  <title>AERO·LOG 101 · Bitácora UAS/RPAS</title>
 
  <link rel="manifest" href="manifest.json">
@@ -299,6 +300,26 @@
   padding:8px 10px;
   font-size:12px
  }
+}
+  
+  /* Franja fija superior para que la barra de estado de iPhone tenga contraste y no se monte sobre el contenido */
+#estrato-uav::before{
+ content:"";
+ position:fixed;
+ top:0;
+ left:0;
+ right:0;
+ height:env(safe-area-inset-top);
+ background:#052c52;
+ z-index:99990;
+ pointer-events:none;
+}
+
+body{
+ padding-top:env(safe-area-inset-top);
+ padding-bottom:env(safe-area-inset-bottom);
+ padding-left:env(safe-area-inset-left);
+ padding-right:env(safe-area-inset-right);
 }
 </style>
 </head>
