@@ -2,13 +2,14 @@
   "id": "./",
   "name": "AERO·LOG 101 · Bitácora UAS/RPAS",
   "short_name": "AERO·LOG 101",
-  "description": "Bitácora digital de operaciones UAS/RPAS · Ref. DGAC Ecuador RDAC 101",
+  "description": "Bitácora digital de operaciones aéreas no tripuladas (UAS/RPAS) · Ref. DGAC Ecuador RDAC 101",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#052c52",
   "theme_color": "#052c52",
+  "lang": "es-EC",
   "icons": [
     {
       "src": "./icon-512.png",
