@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aerolog-101-v3.01';
+const CACHE_NAME = 'aerolog-101-v3.02';
 const ASSETS = [
   './',
   './index.html',
