@@ -298,6 +298,8 @@
   <div class="field"><label>Sensor / cámara</label><input id="f-sensor" placeholder="RGB, RTK, LiDAR, multiespectral"></div>
   <div class="field"><label>Tipo de operación</label><select id="f-operation"><option>Fotogrametría</option><option>Topografía / RTK</option><option>Inspección</option><option>Monitoreo</option><option>LiDAR</option><option>Multiespectral</option><option>Reconocimiento</option><option>Otro</option></select></div>
   <div class="field"><label>Condición de operación</label><select id="f-condition"><option>Planificada</option><option>Emergente</option><option>Prueba técnica</option><option>Repetición</option></select></div>
+  <div class="field">
+   <label>Modalidad visual (RDAC 101)</label><select id="f-vlos"><option>VLOS (Línea de vista directa)</option><option>EVLOS (Línea de vista extendida)</option><option>BVLOS (Más allá de la línea de vista)</option><option>FPV (Vista en primera persona)</option></select></div>
  </div>
 </div>
 
@@ -432,36 +434,32 @@
 
 <section class="panel" id="eu-documents">
 <div class="card">
- <h2>Gestión de documentos y firma electrónica</h2>
- <div class="notice">Gestiona por separado el informe original y su versión firmada. El certificado P12/PFX y su contraseña permanecen bajo control del titular; ESTRATO UAV no los almacena ni firma documentos por sí misma.</div>
+ <h2>Firma manual en pantalla y documentos</h2>
+ <div class="notice">Selecciona un vuelo para firmar directamente en pantalla (celular/tablet) y generar el informe PDF con la rúbrica estampada, o adjunta un PDF ya firmado.</div>
  <div class="field"><label>Seleccionar vuelo</label><select id="doc-record"><option value="">Seleccione un registro</option></select></div>
 
  <div class="detail">
-  <h2 style="margin-bottom:6px">1. Informe original</h2>
-  <p class="muted">Genera el informe técnico individual del vuelo. Se descargará y quedará guardado en el expediente como PDF original, sin firma.</p>
+  <h2 style="margin-bottom:6px">1. Firma táctil en dispositivo</h2>
+  <p class="muted">Abre el lienzo de firma para trazar tu rúbrica con el dedo o lápiz táctil. Puedes firmar como Piloto, Supervisor o Responsable Técnico.</p>
   <div class="actions">
-   <button class="btn" id="make-pdf">Generar y descargar informe PDF</button>
+   <button class="btn orange" type="button" id="open-sign-modal">✍️ Firmar en pantalla</button>
+   <button class="btn" type="button" id="make-pdf">Generar y descargar PDF</button>
   </div>
+  <div id="sig-status-box" class="muted" style="margin-top:8px"></div>
  </div>
 
  <div class="detail">
-  <h2 style="margin-bottom:6px">2. Enviar a firma electrónica</h2>
-  <p class="muted">Comparte el informe original con FirmaEC u otra aplicación compatible. Si el navegador no permite compartir archivos, ESTRATO UAV descargará el PDF para que puedas abrirlo manualmente.</p>
+  <h2 style="margin-bottom:6px">2. Compartir o archivar PDF externo (opcional)</h2>
+  <p class="muted">Envía el PDF generado por WhatsApp/correo o incorpora un documento PDF firmado externamente.</p>
   <div class="actions">
-   <button class="btn orange" id="share-pdf">Compartir informe para firmar</button>
+   <button class="btn light" type="button" id="share-pdf">Compartir informe PDF</button>
   </div>
- </div>
-
- <div class="detail">
-  <h2 style="margin-bottom:6px">3. Incorporar documento firmado</h2>
-  <p class="muted">Una vez firmado externamente, selecciona el PDF resultante. Se guardará como documento independiente, sin sobrescribir el original.</p>
-  <div class="field"><label>Seleccionar PDF firmado</label><input id="signed-file" type="file" accept="application/pdf,.pdf"></div>
+  <div class="field" style="margin-top:10px"><label>Incorporar PDF externo al expediente</label><input id="signed-file" type="file" accept="application/pdf,.pdf"></div>
   <div class="actions">
-   <button class="btn green" id="import-signed">Importar PDF firmado al expediente</button>
+   <button class="btn green" type="button" id="import-signed">Guardar PDF en expediente</button>
   </div>
  </div>
  <div id="doc-list" class="muted" style="margin-top:12px">Selecciona un vuelo para consultar sus documentos.</div>
-</div>
 </section>
 
 <section class="panel" id="eu-backup">
