@@ -188,16 +188,24 @@
 }
 @media(max-width:700px){
  #estrato-uav{margin:0;border-radius:0}
- #estrato-uav .grid,#estrato-uav .grid.three{grid-template-columns:1fr 1fr}
- #estrato-uav .stats{grid-template-columns:repeat(2,1fr)}
- #estrato-uav .detail-grid{grid-template-columns:repeat(2,1fr)}
+ #estrato-uav .grid,#estrato-uav .grid.three{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px
+ }
+ #estrato-uav .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+ #estrato-uav .detail-grid{grid-template-columns:repeat(2,1fr);gap:8px}
  #estrato-uav .content{padding:10px}
- #estrato-uav .header{padding:16px}
+ #estrato-uav .card{padding:12px;margin-bottom:10px}
+ #estrato-uav .card h2{font-size:14px;margin-bottom:9px}
+ #estrato-uav label{font-size:11px;margin-bottom:3px}
+ #estrato-uav input,#estrato-uav select,#estrato-uav textarea{
+  padding:7px 8px;min-height:34px;font-size:13px
+ }
+ #estrato-uav .header{padding:14px}
  #estrato-uav .header h1{font-size:20px}
 }
 @media(max-width:430px){
- #estrato-uav .grid,#estrato-uav .grid.three{grid-template-columns:1fr}
- #estrato-uav .nav button{flex:1;padding:10px 7px;font-size:12px}
+ #estrato-uav .nav button{flex:1;padding:9px 6px;font-size:12px}
 }
 </style>
 </head>
@@ -212,7 +220,7 @@
    <b>DESCARGO:</b> La veracidad de los datos ingresados es responsabilidad del operador/piloto. Este registro no sustituye autorizaciones de vuelo, seguros ni permisos vigentes ante la DGAC Ecuador.
   </p>
  </div>
- <div class="v-box">v2.3 PRO</div>
+ <div class="v-box">v2.5 PRO</div>
 </div>
 
 <div class="nav">
