@@ -200,7 +200,9 @@
  #estrato-uav .nav button{flex:1;padding:10px 7px;font-size:12px}
 }
 </style>
-
+</head>
+<body style="margin:0;padding:0;background:#f3f6fa;">
+<div id="estrato-uav">
 <div class="header">
  <div class="header-left">
   <h1>AERO·LOG <span>101</span></h1>
@@ -2323,6 +2325,10 @@ $('first-run-save').addEventListener('click',async()=>{
 ========================================= */
 
 async function init(){
+ const yr = new Date().getFullYear();
+ if($('eu-year')) $('eu-year').textContent = yr;
+ if($('eu-year-hdr')) $('eu-year-hdr').textContent = yr;
+
  if(!('indexedDB' in window)){
   alert('Este navegador no soporta almacenamiento local IndexedDB.');
   return;
@@ -2344,10 +2350,10 @@ async function init(){
   await initFirstRun();
 
  }catch(e){
-  console.error('Error al iniciar ESTRATO UAV:',e);
+  console.error('Error al iniciar AERO·LOG 101:',e);
 
   alert(
-   'No se pudo iniciar ESTRATO UAV. '+
+   'No se pudo iniciar AERO·LOG 101. '+
    'Comprueba que el navegador permita almacenamiento local.'
   );
  }
@@ -2358,3 +2364,14 @@ init();
 })();
 </script>
 </div>
+<script>
+ if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+   navigator.serviceWorker.register('./sw.js')
+    .then(() => console.log('AERO·LOG 101: Modo offline listo'))
+    .catch(err => console.warn('Error SW:', err));
+  });
+ }
+</script>
+</body>
+</html>
