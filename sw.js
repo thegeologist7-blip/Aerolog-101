@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aerolog-101-v2.5';
+const CACHE_NAME = 'aerolog-101-v2.6';
 const ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,23 @@ self.addEventListener('fetch', event => {
   // No cachear consultas meteorológicas en vivo
   if (event.request.url.includes('api.open-meteo.com')) return;
 
+  // HTML: Red primero (siempre busca actualizaciones si hay internet)
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then(r => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Resto de recursos (jsPDF, ícono, manifest): Caché primero
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
