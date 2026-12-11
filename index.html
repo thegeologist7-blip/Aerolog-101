@@ -237,7 +237,7 @@
    <b>DESCARGO:</b> La veracidad de los datos ingresados es responsabilidad del operador/piloto. Este registro no sustituye autorizaciones de vuelo, seguros ni permisos vigentes ante la DGAC Ecuador.
   </p>
  </div>
- <div class="v-box">v2.8 PRO</div>
+ <div class="v-box">v2.9 PRO</div>
 </div>
 
 <div class="nav">
@@ -460,6 +460,7 @@
   </div>
  </div>
  <div id="doc-list" class="muted" style="margin-top:12px">Selecciona un vuelo para consultar sus documentos.</div>
+  </div>
 </section>
 
 <section class="panel" id="eu-backup">
@@ -499,7 +500,6 @@
  <div class="notice warn">Versión local-first. La sincronización multiusuario con Drive requiere un backend seguro con OAuth.</div>
 </div>
 </section>
-
 </div>
 
 <div class="footer">
@@ -1210,6 +1210,7 @@ $('flight-form').addEventListener('submit',async e=>{
   if(old){
    r.createdAt=old.createdAt;
    r.code=old.code;
+   if(old.signatures)r.signatures=old.signatures;
   }
 
   const files=[
@@ -1543,14 +1544,17 @@ async function refreshDocSelect(){
  if(rs.some(r=>r.id===old))$('doc-record').value=old;
 
  if($('doc-record').value)await renderDocs($('doc-record').value);
- else $('doc-list').textContent='Selecciona un vuelo para consultar sus documentos.';
+ else {
+  $('doc-list').textContent='Selecciona un vuelo para consultar sus documentos.';
+  $('sig-status-box').textContent='';
+ }
 }
 
 $('doc-record').addEventListener('change',()=>{
  renderDocs($('doc-record').value);
 });
 
-  async function renderDocs(id){
+async function renderDocs(id){
  if(!id){
   $('doc-list').textContent='Selecciona un vuelo para consultar sus documentos.';
   $('sig-status-box').textContent='';
@@ -1559,13 +1563,6 @@ $('doc-record').addEventListener('change',()=>{
 
  const rec=await getOne(STORE_RECORDS,id);
  if(rec)updateSigStatusText(rec);
-
- const docs=(await getAll(STORE_DOCS)).filter(d=>d.recordId===id);
-async function renderDocs(id){
- if(!id){
-  $('doc-list').textContent='Selecciona un vuelo para consultar sus documentos.';
-  return;
- }
 
  const docs=(await getAll(STORE_DOCS)).filter(d=>d.recordId===id);
 
@@ -1596,7 +1593,6 @@ async function renderDocs(id){
   });
  });
 }
-
 /* =========================================
    LIENZO DE FIRMA TÁCTIL (CELULAR / TABLET)
 ========================================= */
@@ -2336,7 +2332,7 @@ $('export-json').addEventListener('click',async()=>{
 
   const backup={
    app:'ESTRATO UAV',
-   version:'2.2',
+   version:'2.7',
    exportedAt:new Date().toISOString(),
    records,
    documents:packed
