@@ -3,7 +3,6 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
  <title>AERO·LOG 101 · Bitácora UAS/RPAS</title>
 
  <link rel="manifest" href="manifest.json">
@@ -11,9 +10,14 @@
  <meta name="theme-color" content="#052c52">
  <meta name="mobile-web-app-capable" content="yes">
  <meta name="apple-mobile-web-app-capable" content="yes">
- <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+ <meta name="apple-mobile-web-app-status-bar-style" content="black">
  <meta name="apple-mobile-web-app-title" content="AERO·LOG 101">
 <style>
+html, body{
+ margin:0;
+ padding:0;
+ background:#052c52;
+}
 #estrato-uav{
  --navy:#052c52;--navy2:#0b426f;--orange:#e67e22;
  --bg:#f3f6fa;--line:#dbe3ec;--ink:#172536;
@@ -21,7 +25,8 @@
  font:14px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);
  max-width:1180px;margin:16px auto;background:var(--bg);
  border-radius:16px;overflow:hidden;
- box-shadow:0 5px 24px #0b254014
+ box-shadow:0 5px 24px #0b254014;
+ padding-bottom:env(safe-area-inset-bottom);
 }
 #estrato-uav *{box-sizing:border-box}
 #estrato-uav button,#estrato-uav input,
@@ -29,6 +34,9 @@
 #estrato-uav .header{
  background:#052c52;
  padding:18px 20px;
+ padding-top:calc(18px + env(safe-area-inset-top));
+ padding-left:calc(20px + env(safe-area-inset-left));
+ padding-right:calc(20px + env(safe-area-inset-right));
  color:#ffffff;
  border-bottom:4px solid #3498db;
  display:flex;
@@ -202,7 +210,12 @@
  #estrato-uav input,#estrato-uav select,#estrato-uav textarea{
   padding:7px 8px;min-height:34px;font-size:13px
  }
- #estrato-uav .header{padding:14px}
+ #estrato-uav .header{
+  padding:14px;
+  padding-top:calc(14px + env(safe-area-inset-top));
+  padding-left:calc(14px + env(safe-area-inset-left));
+  padding-right:calc(14px + env(safe-area-inset-right));
+ }
  #estrato-uav .header h1{font-size:20px}
 }
 @media(max-width:430px){
@@ -225,9 +238,8 @@
  font-size:12px;
  line-height:1.2
 }
-  
-  
-  /* Modal de firma en disposición horizontal para aprovechar espacio */
+
+/* Modal de firma en disposición horizontal para aprovechar espacio */
 #estrato-uav #sign-modal .modal-box{
  max-width:860px;
  width:96vw
@@ -301,26 +313,6 @@
   font-size:12px
  }
 }
-  
-  /* Franja fija superior para que la barra de estado de iPhone tenga contraste y no se monte sobre el contenido */
-#estrato-uav::before{
- content:"";
- position:fixed;
- top:0;
- left:0;
- right:0;
- height:env(safe-area-inset-top);
- background:#052c52;
- z-index:99990;
- pointer-events:none;
-}
-
-body{
- padding-top:env(safe-area-inset-top);
- padding-bottom:env(safe-area-inset-bottom);
- padding-left:env(safe-area-inset-left);
- padding-right:env(safe-area-inset-right);
-}
 </style>
 </head>
 <body style="margin:0;padding:0;background:#f3f6fa;">
@@ -334,7 +326,7 @@ body{
    <b>DESCARGO:</b> La veracidad de los datos ingresados es responsabilidad del operador/piloto. Este registro no sustituye autorizaciones de vuelo, seguros ni permisos vigentes ante la DGAC Ecuador.
   </p>
  </div>
- <div class="v-box">v3.03 PRO</div>
+ <div class="v-box">v3.04 PRO</div>
 </div>
 
 <div class="nav">
